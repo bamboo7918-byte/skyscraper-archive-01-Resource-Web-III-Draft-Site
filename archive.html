@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Archive — SKYSCRAPERS</title>
+  <link rel="stylesheet" href="https://use.typekit.net/ftc8rtb.css"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .archive-main {
+      padding-top: 56px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-left: 0;
+      padding-right: 0;
+      overflow: hidden;
+    }
+
+    .archive-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .archive-list li {
+      border-top: 1px solid #1a1a1a;
+    }
+    .archive-list li:last-child {
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .archive-list a {
+      display: block;
+      font-family: 'futura-pt', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.2rem, 5.5vw, 6.5rem);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--white);
+      padding: 1rem 0;
+      line-height: 1;
+      white-space: nowrap;
+      transition: color 0.15s;
+    }
+    .archive-list a:hover { color: var(--blue); }
+
+    /* staircase: each item indented more than the last */
+    .archive-list li:nth-child(1) a { padding-left: 3rem; }
+    .archive-list li:nth-child(2) a { padding-left: calc(3rem + 6vw); }
+    .archive-list li:nth-child(3) a { padding-left: calc(3rem + 12vw); }
+    .archive-list li:nth-child(4) a { padding-left: calc(3rem + 18vw); }
+    .archive-list li:nth-child(5) a { padding-left: calc(3rem + 24vw); }
+
+    @media (max-width: 768px) {
+      .archive-list li:nth-child(1) a { padding-left: 1.5rem; }
+      .archive-list li:nth-child(2) a { padding-left: calc(1.5rem + 4vw); }
+      .archive-list li:nth-child(3) a { padding-left: calc(1.5rem + 8vw); }
+      .archive-list li:nth-child(4) a { padding-left: calc(1.5rem + 12vw); }
+      .archive-list li:nth-child(5) a { padding-left: calc(1.5rem + 16vw); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" role="navigation">
+    <a href="index.html" class="nav-logo">SKYSCRAPERS</a>
+    <ul class="nav-links">
+      <li><a href="archive.html" class="active">Archive</a></li>
+      <li><a href="timeline.html">Timeline</a></li>
+      <li><a href="height.html">Height comparison</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main class="archive-main">
+    <ul class="archive-list">
+      <li><a href="continent.html?region=east-asia">East Asia</a></li>
+      <li><a href="continent.html?region=north-america">North America</a></li>
+      <li><a href="continent.html?region=west-europe">West Europe</a></li>
+      <li><a href="continent.html?region=middle-east">Middle East</a></li>
+      <li><a href="continent.html?region=oceania">Oceania</a></li>
+    </ul>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

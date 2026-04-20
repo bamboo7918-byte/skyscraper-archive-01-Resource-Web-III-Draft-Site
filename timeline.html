@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Timeline — SKYSCRAPERS</title>
+  <link rel="stylesheet" href="https://use.typekit.net/ftc8rtb.css"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* File style reminder: keep the user's hard-edged black-and-blue identity while making each timeline tower feel more specific. */
+    body { overflow: hidden; }
+
+    .tl-page {
+      padding-top: 56px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #000000 0%, #02060b 100%);
+    }
+
+    .tl-scroll {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      overflow-x: auto;
+      overflow-y: hidden;
+      gap: 12px;
+      padding: 1rem 2rem 1.5rem;
+      background: #000;
+      scrollbar-width: thin;
+      scrollbar-color: #0078BF #000;
+    }
+    .tl-scroll::-webkit-scrollbar { height: 3px; }
+    .tl-scroll::-webkit-scrollbar-thumb { background: #0078BF; }
+
+    .tl-card {
+      flex-shrink: 0;
+      width: 126px;
+      background: linear-gradient(180deg, #09131c 0%, #05080b 100%);
+      border: 1px solid #1c1c1c;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      height: calc(100% - 2rem);
+      margin-bottom: 2rem;
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .tl-card:hover {
+      border-color: #0078BF;
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(0, 120, 191, 0.12);
+    }
+
+    .tl-card-svg-wrap {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 1rem 0.6rem 0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(180deg, #040a11 0%, #000000 100%);
+      background-size: 28px 28px, 28px 28px, auto;
+    }
+
+    .tl-card-svg-wrap svg {
+      display: block;
+      width: 84px;
+      filter: drop-shadow(0 0 14px rgba(0, 120, 191, 0.18));
+    }
+
+    .tl-card-info {
+      padding: 0.65rem 0.75rem 0.78rem;
+      border-top: 1px solid #161616;
+      background: #05080b;
+    }
+
+    .tl-year {
+      font-family: 'futura-pt', sans-serif;
+      font-weight: 700;
+      font-size: 1.28rem;
+      color: #0078BF;
+      line-height: 1;
+    }
+
+    .tl-name {
+      font-family: 'futura-pt', sans-serif;
+      font-weight: 700;
+      font-size: 0.56rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-top: 0.24rem;
+      line-height: 1.28;
+      color: #fff;
+    }
+
+    .tl-h {
+      font-size: 0.5rem;
+      color: #7d8791;
+      margin-top: 0.18rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 640px) {
+      .tl-scroll {
+        padding: 0.75rem 1rem 1.25rem;
+        gap: 10px;
+      }
+
+      .tl-card {
+        width: 112px;
+      }
+
+      .tl-card-svg-wrap svg {
+        width: 74px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" role="navigation">
+    <a href="index.html" class="nav-logo">SKYSCRAPERS</a>
+    <ul class="nav-links">
+      <li><a href="archive.html">Archive</a></li>
+      <li><a href="timeline.html" class="active">Timeline</a></li>
+      <li><a href="height.html">Height comparison</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="tl-page">
+    <div class="tl-scroll" id="tl-scroll"></div>
+  </div>
+
+  <script src="buildings.js"></script>
+  <script src="script.js"></script>
+  <script>
+  (function() {
+    const container = document.getElementById('tl-scroll');
+    const sorted = getAllByYear();
+    const svgW = 84;
+    const svgH = 170;
+
+    sorted.forEach(function(b) {
+      const card = document.createElement('a');
+      card.className = 'tl-card';
+      card.href = 'building.html?id=' + b.id;
+      card.innerHTML = `
+        <div class="tl-card-svg-wrap">
+          <svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${b.name}">
+            ${renderBuildingSvg(b.id, svgW, svgH, 'timeline')}
+          </svg>
+        </div>
+        <div class="tl-card-info">
+          <div class="tl-year">${b.year}</div>
+          <div class="tl-name">${b.name}</div>
+          <div class="tl-h">${b.height}m · ${b.city}</div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  })();
+  </script>
+</body>
+</html>
